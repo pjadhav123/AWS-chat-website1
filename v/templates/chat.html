@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}NexChat — Room{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}" />
+{% endblock %}
+
+{% block content %}
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <a href="/" class="brand">
+        <span class="brand-icon">⬡</span>
+        <span class="brand-name">NexChat</span>
+      </a>
+      <div class="room-badge"># global</div>
+    </div>
+
+    <div class="sidebar-section">
+      <p class="section-label">Online</p>
+      <ul id="user-list" class="user-list"></ul>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="me-card">
+        <span class="me-dot" id="me-dot"></span>
+        <span class="me-name">{{ username }}</span>
+      </div>
+      <a href="/" class="btn-leave" title="Leave">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Leave
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main chat -->
+  <main class="chat-main">
+    <header class="chat-header">
+      <div class="header-left">
+        <span class="pulse-dot"></span>
+        <h2># global room</h2>
+      </div>
+      <div class="header-right">
+        <span id="online-count" class="online-count">0 online</span>
+      </div>
+    </header>
+
+    <div class="messages-wrap">
+      <ul id="messages" class="messages"></ul>
+      <div id="typing-indicator" class="typing-indicator hidden"></div>
+    </div>
+
+    <footer class="chat-footer">
+      <div class="input-row">
+        <textarea
+          id="message-input"
+          placeholder="Type a message… (Enter to send)"
+          rows="1"
+          maxlength="500"
+        ></textarea>
+        <button id="send-btn" class="send-btn" title="Send">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+      <p class="char-count"><span id="char-left">500</span> chars left</p>
+    </footer>
+  </main>
+</div>
+
+<script>const CURRENT_USER = "{{ username }}";</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}
